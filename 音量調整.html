@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>音テスト</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f0f0;
+        }
+        button {
+            font-size: 32px;
+            padding: 30px 60px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<button id="soundBtn">音を鳴らす</button>
+
+<script>
+    function playBeep() {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "square";        // はっきりした音
+        osc.frequency.value = 1000; // 高め
+        gain.gain.value = 0.8;      // 大音量
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3); // 0.3秒
+    }
+
+    document.getElementById("soundBtn").onclick = playBeep;
+</script>
+
+</body>
+</html>
